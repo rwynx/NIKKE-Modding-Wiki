@@ -36,14 +36,14 @@ export const BlurRevealTitle: React.FC<BlurRevealTitleProps> = ({
   return (
     <Tag
       ref={ref}
-      className={`transition-all duration-1000 ease-out ${
+      className={`transition-all duration-700 ease-out ${
         inView
-          ? 'opacity-100 filter-none translate-y-0'
-          : 'opacity-0 blur-[10px] translate-y-2'
+          ? 'opacity-100 translate-y-0'
+          : 'opacity-95 translate-y-1.5'
       } ${className}`}
       style={{
         transitionDelay: `${delay}ms`,
-        willChange: 'opacity, filter, transform',
+        willChange: 'opacity, transform',
       }}
     >
       {children}

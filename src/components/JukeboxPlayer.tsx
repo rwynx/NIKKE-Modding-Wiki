@@ -111,11 +111,13 @@ export const JukeboxPlayer: React.FC = () => {
     if (!container) {
       container = document.createElement('div');
       container.id = 'jukebox-yt-host';
+      container.setAttribute('aria-hidden', 'true');
       container.style.position = 'fixed';
-      container.style.top = '-9999px';
-      container.style.left = '-9999px';
-      container.style.width = '1px';
-      container.style.height = '1px';
+      container.style.bottom = '0';
+      container.style.right = '0';
+      container.style.width = '0';
+      container.style.height = '0';
+      container.style.overflow = 'hidden';
       container.style.opacity = '0';
       container.style.pointerEvents = 'none';
       document.body.appendChild(container);

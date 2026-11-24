@@ -186,19 +186,19 @@ export const HeroCinematic: React.FC<HeroCinematicProps> = ({ onExploreWorkshop 
 
       {/* content */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
-        <div className="max-w-3xl space-y-6">
+        <div className="max-w-4xl space-y-6">
           
           <SecurityAlertBanner />
 
           <h1 className="font-sans font-extrabold text-4xl sm:text-6xl lg:text-7xl text-white tracking-tighter leading-[1.04]">
-            Faster modding.<br />
-            <span className="text-neutral-400 font-bold">A cleaner framework. </span>
+            Faster NIKKE modding.<br />
+            <span className="text-neutral-400 font-bold">A cleaner framework.</span>
           </h1>
 
           <p className="text-base sm:text-lg text-neutral-300 font-sans leading-relaxed max-w-2xl font-normal">
-            This community wiki is for anyone who wants to start modding, doesn't matter if you want to make mods or just want to use them.
-            Modding has never been easier; with the latest tools you can automate most, if not all asset extractions and swaps.
-            Legacy modding guides are also available for those interested. 
+            This community wiki is for anyone who wants to start modding NIKKE - doesn't matter if you want to make mods or just want to use them.
+            Modding has never been easier; with the latest NMM tools you can automate most, if not all asset extractions and swaps.
+            Legacy modding guides are also available for those interested.
           </p>
 
           {/* buttons */}

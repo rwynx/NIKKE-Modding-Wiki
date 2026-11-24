@@ -16,6 +16,9 @@ export const AgentRegistrySection: React.FC = () => {
   const [selectedLetter, setSelectedLetter] = useState<string>('ALL');
   const [query, setQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
+
+  const INITIAL_VISIBLE_LIMIT = 24;
 
   const handleCopy = (id: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
@@ -81,6 +84,13 @@ export const AgentRegistrySection: React.FC = () => {
   const totalIdsInCurrentView = useMemo(() => {
     return filteredList.reduce((acc, item) => acc + 1 + (item.skins ? item.skins.length : 0), 0);
   }, [filteredList]);
+
+  const isFiltered = selectedLetter !== 'ALL' || query.trim().length > 0;
+  const visibleList = useMemo(() => {
+    if (showAll || isFiltered) return filteredList;
+    return filteredList.slice(0, INITIAL_VISIBLE_LIMIT);
+  }, [filteredList, showAll, isFiltered]);
+  const hasMoreCards = !showAll && !isFiltered && filteredList.length > INITIAL_VISIBLE_LIMIT;
 
   return (
     <section id="characters" className="py-24 scroll-mt-16 border-t border-white/[0.08] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -261,8 +271,9 @@ export const AgentRegistrySection: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {filteredList.map((nikke) => {
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {visibleList.map((nikke) => {
             const isBaseCopied = copiedId === nikke.id;
             const hasSkins = nikke.skins && nikke.skins.length > 0;
 
@@ -350,6 +361,20 @@ export const AgentRegistrySection: React.FC = () => {
               </div>
             );
           })}
+          </div>
+
+          {hasMoreCards && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="px-5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] hover:border-white/[0.25] text-xs sm:text-sm font-mono font-semibold text-white transition-all cursor-pointer flex items-center gap-2 shadow-lg"
+              >
+                <span>Show all {filteredList.length} characters ({totalIdsInCurrentView} IDs)</span>
+                <span className="text-neutral-400">↓</span>
+              </button>
+            </div>
+          )}
         </div>
       )}
 

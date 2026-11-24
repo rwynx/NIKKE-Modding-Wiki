@@ -66,13 +66,16 @@ export const DiagnosticsFAQ: React.FC = () => {
               <span>Video guide by <strong>Lady</strong>, explaining the pink texture error & step-by-step repack fix:</span>
             </p>
             <div className="relative aspect-video w-full max-w-2xl rounded-xl overflow-hidden border border-white/[0.1] bg-black shadow-lg">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/eE85rD1ulfM"
-                title="Fixing Pink Mod / Repack Error by Lady"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
+              {openIndex === 2 && (
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/eE85rD1ulfM"
+                  title="Fixing Pink Mod / Repack Error by Lady"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              )}
             </div>
           </div>
         </div>

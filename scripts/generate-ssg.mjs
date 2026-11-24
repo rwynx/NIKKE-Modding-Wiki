@@ -70,40 +70,56 @@ const routes = [
           "name": "NIKKE Mod Managers & Docks",
           "itemListElement": [
             {
-              "@type": "SoftwareApplication",
+              "@type": "ListItem",
               "position": 1,
-              "name": "Chizuru NMM",
-              "operatingSystem": "Windows 10, Windows 11, Linux",
-              "applicationCategory": "GameModTool",
-              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-              "description": "Recommended feature-rich Windows & Linux NIKKE Mod Manager with automated repacking, hash sync, and Live2D preview."
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Chizuru NMM",
+                "operatingSystem": "Windows 10, Windows 11, Linux",
+                "applicationCategory": "UtilitiesApplication",
+                "url": `${BASE_URL}/nmm-suite/`,
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Recommended feature-rich Windows & Linux NIKKE Mod Manager with automated repacking, hash sync, and Live2D preview."
+              }
             },
             {
-              "@type": "SoftwareApplication",
+              "@type": "ListItem",
               "position": 2,
-              "name": "SkinnyMan ModDock",
-              "operatingSystem": "Android",
-              "applicationCategory": "GameModTool",
-              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-              "description": "Dedicated Android/mobile NIKKE mod dock enabling mods on mobile without root access using Shizuku."
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "SkinnyMan ModDock",
+                "operatingSystem": "Android",
+                "applicationCategory": "UtilitiesApplication",
+                "url": `${BASE_URL}/nmm-suite/`,
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Dedicated Android/mobile NIKKE mod dock enabling mods on mobile without root access using Shizuku."
+              }
             },
             {
-              "@type": "SoftwareApplication",
+              "@type": "ListItem",
               "position": 3,
-              "name": "Danieru NMM",
-              "operatingSystem": "Windows",
-              "applicationCategory": "GameModTool",
-              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-              "description": "Alternative community Nikke mod manager for PC by Danieru."
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Danieru NMM",
+                "operatingSystem": "Windows",
+                "applicationCategory": "UtilitiesApplication",
+                "url": `${BASE_URL}/nmm-suite/`,
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Alternative community Nikke mod manager for PC by Danieru."
+              }
             },
             {
-              "@type": "SoftwareApplication",
+              "@type": "ListItem",
               "position": 4,
-              "name": "na0h NMM",
-              "operatingSystem": "Windows",
-              "applicationCategory": "GameModTool",
-              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-              "description": "Classic community Nikke mod manager for PC by na0h."
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "na0h NMM",
+                "operatingSystem": "Windows",
+                "applicationCategory": "UtilitiesApplication",
+                "url": `${BASE_URL}/nmm-suite/`,
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Classic community Nikke mod manager for PC by na0h."
+              }
             }
           ]
         },
@@ -150,7 +166,21 @@ const routes = [
           "@type": "TechArticle",
           "@id": `${BASE_URL}/#article`,
           "headline": "Modern NIKKE Mod Creation Workflows",
-          "description": "In-depth guide to extracting assets, modifying Spine 2D skeletons, texture editing in Pre-Multiplied Alpha (PMA), and bundle repacking."
+          "description": "In-depth guide to extracting assets, modifying Spine 2D skeletons, texture editing in Pre-Multiplied Alpha (PMA), and bundle repacking.",
+          "image": `${BASE_URL}/nikke-wiki-embedimage_v2.png`,
+          "datePublished": "2026-11-03",
+          "dateModified": today,
+          "author": {
+            "@type": "Person",
+            "name": "Rwyn",
+            "url": "https://github.com/rwynx"
+          },
+          "publisher": {
+            "@type": "Person",
+            "name": "Rwyn",
+            "url": "https://github.com/rwynx"
+          },
+          "mainEntityOfPage": { "@id": `${BASE_URL}/#webpage` }
         },
         {
           "@type": "FAQPage",
@@ -309,40 +339,56 @@ const routes = [
           "name": "NIKKE Mod Managers & Docks",
           "itemListElement": [
             {
-              "@type": "SoftwareApplication",
+              "@type": "ListItem",
               "position": 1,
-              "name": "Chizuru NMM",
-              "operatingSystem": "Windows 10, Windows 11, Linux",
-              "applicationCategory": "GameModTool",
-              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-              "description": "Recommended feature-rich Windows & Linux NIKKE Mod Manager with automated repacking, hash sync, and Live2D preview."
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Chizuru NMM",
+                "operatingSystem": "Windows 10, Windows 11, Linux",
+                "applicationCategory": "UtilitiesApplication",
+                "url": `${BASE_URL}/nmm-suite/`,
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Recommended feature-rich Windows & Linux NIKKE Mod Manager with automated repacking, hash sync, and Live2D preview."
+              }
             },
             {
-              "@type": "SoftwareApplication",
+              "@type": "ListItem",
               "position": 2,
-              "name": "SkinnyMan ModDock",
-              "operatingSystem": "Android",
-              "applicationCategory": "GameModTool",
-              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-              "description": "Dedicated Android/mobile NIKKE mod dock enabling mods on mobile without root access using Shizuku."
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "SkinnyMan ModDock",
+                "operatingSystem": "Android",
+                "applicationCategory": "UtilitiesApplication",
+                "url": `${BASE_URL}/nmm-suite/`,
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Dedicated Android/mobile NIKKE mod dock enabling mods on mobile without root access using Shizuku."
+              }
             },
             {
-              "@type": "SoftwareApplication",
+              "@type": "ListItem",
               "position": 3,
-              "name": "Danieru NMM",
-              "operatingSystem": "Windows",
-              "applicationCategory": "GameModTool",
-              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-              "description": "Alternative community Nikke mod manager for PC by Danieru."
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Danieru NMM",
+                "operatingSystem": "Windows",
+                "applicationCategory": "UtilitiesApplication",
+                "url": `${BASE_URL}/nmm-suite/`,
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Alternative community Nikke mod manager for PC by Danieru."
+              }
             },
             {
-              "@type": "SoftwareApplication",
+              "@type": "ListItem",
               "position": 4,
-              "name": "na0h NMM",
-              "operatingSystem": "Windows",
-              "applicationCategory": "GameModTool",
-              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-              "description": "Classic community Nikke mod manager for PC by na0h."
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "na0h NMM",
+                "operatingSystem": "Windows",
+                "applicationCategory": "UtilitiesApplication",
+                "url": `${BASE_URL}/nmm-suite/`,
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Classic community Nikke mod manager for PC by na0h."
+              }
             }
           ]
         }
@@ -547,7 +593,21 @@ const routes = [
           "@type": "TechArticle",
           "@id": `${BASE_URL}/mod-making/#article`,
           "headline": "Modern NIKKE Mod Creation Workflows",
-          "description": "In-depth guide to extracting assets, modifying Spine 2D skeletons, texture editing in Pre-Multiplied Alpha (PMA), and bundle repacking."
+          "description": "In-depth guide to extracting assets, modifying Spine 2D skeletons, texture editing in Pre-Multiplied Alpha (PMA), and bundle repacking.",
+          "image": `${BASE_URL}/nikke-wiki-embedimage_v2.png`,
+          "datePublished": "2026-11-03",
+          "dateModified": today,
+          "author": {
+            "@type": "Person",
+            "name": "Rwyn",
+            "url": "https://github.com/rwynx"
+          },
+          "publisher": {
+            "@type": "Person",
+            "name": "Rwyn",
+            "url": "https://github.com/rwynx"
+          },
+          "mainEntityOfPage": { "@id": `${BASE_URL}/mod-making/#webpage` }
         }
       ]
     },
