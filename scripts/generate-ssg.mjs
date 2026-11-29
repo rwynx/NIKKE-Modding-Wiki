@@ -1208,9 +1208,7 @@ function buildPageHtml(route) {
   const jsonLdTag = `<script type="application/ld+json">\n${jsonLdString}\n    </script>`;
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, jsonLdTag);
 
-  const rootReplacement = `<div id="root">${staticNavHeader}${route.prerenderHtml}${staticFooter}</div>`;
-  html = html.replace('<div id="root"></div>', rootReplacement);
-
+  // Keep <div id="root"></div> empty so React mounts directly with zero raw-vs-rendered DOM mismatch or CLS flash.
   return html;
 }
 
