@@ -37,6 +37,16 @@ export const JukeboxPlayer: React.FC = () => {
   const [isReady, setIsReady] = useState(false);
   
   const [playlistIndex, setPlaylistIndex] = useState(0);
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobileViewport(window.innerWidth < 640);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
   const [playlistTotal, setPlaylistTotal] = useState(1);
 
   // meta
@@ -320,6 +330,8 @@ export const JukeboxPlayer: React.FC = () => {
 
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
 
+  if (isMobileViewport) return null;
+
   return (
     <>
       {/* jukebox */}
@@ -365,6 +377,7 @@ export const JukeboxPlayer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="p-1.5 rounded-full hover:bg-white/[0.1] text-neutral-400 hover:text-white transition-colors cursor-pointer"
                   title="View playlist on YouTube"
+                  aria-label="View playlist on YouTube"
                 >
                   <ListMusic className="w-3.5 h-3.5" />
                 </a>
@@ -373,6 +386,7 @@ export const JukeboxPlayer: React.FC = () => {
                   onClick={() => setIsOpen(false)}
                   className="p-1.5 rounded-full hover:bg-white/[0.1] text-neutral-400 hover:text-white transition-colors cursor-pointer"
                   title="Minimize player"
+                  aria-label="Minimize player"
                   type="button"
                 >
                   <ChevronDown className="w-4 h-4" />
@@ -385,6 +399,10 @@ export const JukeboxPlayer: React.FC = () => {
                 <img
                   src={trackMeta.coverImage}
                   alt={trackMeta.title}
+                  loading="lazy"
+                  decoding="async"
+                  width={320}
+                  height={180}
                   onError={(e) => {
                     const target = e.currentTarget;
                     if (!target.src.includes('hqdefault')) {
@@ -410,6 +428,7 @@ export const JukeboxPlayer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="absolute top-2.5 right-2.5 p-1.5 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-neutral-300 hover:text-white border border-white/[0.1] transition-all cursor-pointer"
                   title="Open music video on YouTube"
+                  aria-label="Open music video on YouTube"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
@@ -432,6 +451,7 @@ export const JukeboxPlayer: React.FC = () => {
               <div className="relative flex items-center group">
                 <input
                   type="range"
+                  aria-label="Seek track position"
                   min={0}
                   max={duration || 100}
                   value={currentTime}
@@ -457,6 +477,7 @@ export const JukeboxPlayer: React.FC = () => {
                     : 'text-neutral-500 hover:text-neutral-300'
                 }`}
                 title={isShuffle ? 'Shuffle On' : 'Shuffle Off'}
+                aria-label={isShuffle ? 'Disable shuffle' : 'Enable shuffle'}
                 type="button"
               >
                 <Shuffle className="w-4 h-4" />
@@ -467,6 +488,7 @@ export const JukeboxPlayer: React.FC = () => {
                 disabled={!isReady}
                 className="p-2 rounded-full text-neutral-300 hover:text-white transition-colors cursor-pointer disabled:opacity-40"
                 title="Previous Track"
+                aria-label="Previous track"
                 type="button"
               >
                 <SkipBack className="w-5 h-5 fill-current" />
@@ -478,6 +500,7 @@ export const JukeboxPlayer: React.FC = () => {
                 className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-[0_0_25px_rgba(255,255,255,0.35)] disabled:opacity-50"
                 type="button"
                 title={isPlaying ? 'Pause' : 'Play'}
+                aria-label={isPlaying ? 'Pause music' : 'Play music'}
               >
                 {isPlaying ? (
                   <Pause className="w-5 h-5 fill-current" />
@@ -491,6 +514,7 @@ export const JukeboxPlayer: React.FC = () => {
                 disabled={!isReady}
                 className="p-2 rounded-full text-neutral-300 hover:text-white transition-colors cursor-pointer disabled:opacity-40"
                 title="Next Track"
+                aria-label="Next track"
                 type="button"
               >
                 <SkipForward className="w-5 h-5 fill-current" />
@@ -504,6 +528,7 @@ export const JukeboxPlayer: React.FC = () => {
                     : 'text-neutral-500 hover:text-neutral-300'
                 }`}
                 title={isLoop ? 'Loop Enabled' : 'Loop Disabled'}
+                aria-label={isLoop ? 'Disable loop' : 'Enable loop'}
                 type="button"
               >
                 <Repeat className="w-4 h-4" />
@@ -515,6 +540,7 @@ export const JukeboxPlayer: React.FC = () => {
                 onClick={toggleMute}
                 className="text-neutral-400 hover:text-white transition-colors cursor-pointer p-0.5"
                 type="button"
+                aria-label={isMuted || volume === 0 ? 'Unmute audio' : 'Mute audio'}
               >
                 {isMuted || volume === 0 ? (
                   <VolumeX className="w-3.5 h-3.5 text-red-400" />
@@ -524,6 +550,7 @@ export const JukeboxPlayer: React.FC = () => {
               </button>
               <input
                 type="range"
+                aria-label="Volume"
                 min={0}
                 max={100}
                 value={isMuted ? 0 : volume}
@@ -545,8 +572,12 @@ export const JukeboxPlayer: React.FC = () => {
           >
             <div className="relative w-6 h-6 rounded-full overflow-hidden shrink-0 border border-white/[0.2]">
               <img
-                src={trackMeta.coverImage}
+                src={`https://img.youtube.com/vi/${trackMeta.videoId}/mqdefault.jpg`}
                 alt={trackMeta.title}
+                loading="lazy"
+                decoding="async"
+                width={24}
+                height={24}
                 onError={(e) => {
                   const target = e.currentTarget;
                   if (!target.src.includes('hqdefault')) {

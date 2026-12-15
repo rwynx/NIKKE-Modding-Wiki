@@ -293,14 +293,15 @@ export const DoroCompanion: React.FC = () => {
       {/* doro toggle */}
       <div className="fixed bottom-4 sm:bottom-12 sm:bottom-13 left-4 z-40 flex items-center gap-2.5 select-none pointer-events-auto">
         <button
+          type="button"
           onClick={toggleDoro}
-          className="relative cursor-pointer transition-transform duration-200 hover:scale-110 active:scale-90 focus:outline-none p-0.5"
+          className="relative cursor-pointer transition-transform duration-200 hover:scale-110 active:scale-90 focus:outline-none min-w-[40px] min-h-[40px] flex items-center justify-center"
           title={isEnabled ? 'Hide Doro Companion' : 'Show Doro Companion'}
-          aria-label="Toggle Doro Companion"
+          aria-label={isEnabled ? 'Hide Doro Companion' : 'Show Doro Companion'}
         >
           {/* status led dot on the left */}
           <span
-            className={`absolute top-0.5 -left-1 w-2 h-2 rounded-full border border-[#090a0f] transition-all duration-300 ${
+            className={`absolute top-1.5 left-0.5 w-2 h-2 rounded-full border border-[#090a0f] transition-all duration-300 ${
               isEnabled
                 ? 'bg-[rgb(95,227,103)] shadow-[0_0_8px_rgba(95,227,103,0.9)] animate-pulse'
                 : 'bg-neutral-600 opacity-60'
@@ -309,6 +310,9 @@ export const DoroCompanion: React.FC = () => {
           <img
             src="/DoroHug.webp"
             alt="Toggle Doro"
+            width={32}
+            height={32}
+            decoding="async"
             className={`w-7 h-7 sm:w-8 sm:h-8 object-contain transition-all duration-300 ${
               isEnabled
                 ? 'opacity-90 hover:opacity-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]'
@@ -379,6 +383,10 @@ export const DoroCompanion: React.FC = () => {
               <img
                 src="/DoroPunch.gif"
                 alt="Doro Punching"
+                width={144}
+                height={144}
+                loading="lazy"
+                decoding="async"
                 className="w-28 h-28 sm:w-36 sm:h-36 object-contain pointer-events-auto"
               />
             ) : (

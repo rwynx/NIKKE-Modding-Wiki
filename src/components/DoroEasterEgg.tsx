@@ -87,6 +87,10 @@ export const DoroEasterEgg: React.FC = () => {
           ref={doroRef}
           src={sus ? '/DoroSus.webp' : '/Doro.webp'}
           alt="Doro Nikke Mascot"
+          width={80}
+          height={70}
+          loading="lazy"
+          decoding="async"
           className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)]"
         />
       </div>

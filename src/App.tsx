@@ -376,7 +376,7 @@ export const App: React.FC = () => {
           
           <div className="flex flex-col lg:flex-row items-start lg:items-center gap-6 lg:gap-8">
             <div className="flex items-center gap-3 shrink-0">
-              <img src="/DoroMini.webp" alt="Doro" className="w-7 h-7 object-contain opacity-80" />
+              <img src="/DoroMini.webp" alt="Doro" width={28} height={20} loading="lazy" decoding="async" className="w-7 h-7 object-contain opacity-80" />
               <div>
                 <p className="font-bold text-white tracking-tight text-sm">
                   NIKKE MODDING WIKI

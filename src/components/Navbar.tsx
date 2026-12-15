@@ -63,12 +63,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             <img
               src="/DoroMini.webp"
               alt="Doro"
+              width={32}
+              height={23}
               className="w-7 h-7 sm:w-8 sm:h-8 object-contain opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all"
             />
             <div className="flex flex-col items-start justify-center">
               <img
                 src="/nikke-logo.png"
                 alt="GODDESS OF VICTORY: NIKKE"
+                width={80}
+                height={32}
                 className="h-8 sm:h-8 w-auto object-contain filter brightness-105"
               />
               <span className="text-[10.3px] tracking-wider uppercase font-mono text-neutral-400 group-hover:text-neutral-200 font-semibold leading-tight mt-0.5">
@@ -144,8 +148,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* mobile toggle */}
         <button
+          type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 text-neutral-400 hover:text-white cursor-pointer"
+          className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-neutral-300 hover:text-white cursor-pointer"
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>

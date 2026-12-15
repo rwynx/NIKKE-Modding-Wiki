@@ -143,6 +143,9 @@ export const GuideSectionCard: React.FC<GuideSectionCardProps> = ({ section, onO
                         src={step.image.src}
                         alt={step.image.alt}
                         loading="lazy"
+                        decoding="async"
+                        width={1280}
+                        height={720}
                         className="w-full max-h-[380px] object-contain rounded-lg hover:scale-[1.01] transition-transform duration-200"
                       />
                     </div>

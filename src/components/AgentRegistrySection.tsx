@@ -130,16 +130,19 @@ export const AgentRegistrySection: React.FC = () => {
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
           <input
             type="text"
+            aria-label="Search characters by name or ID"
             placeholder="Search by name or ID..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full pl-10 pr-10 py-2.5 bg-[#12141c] border border-white/[0.08] rounded-xl text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/[0.2] font-sans"
+            className="w-full pl-10 pr-10 py-2.5 bg-[#12141c] border border-white/[0.08] rounded-xl text-xs sm:text-sm text-white placeholder-neutral-400 focus:outline-none focus:border-white/[0.2] font-sans"
           />
           {query && (
             <button
+              type="button"
               onClick={() => setQuery('')}
               className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-neutral-400 hover:text-white rounded-md cursor-pointer"
               title="Clear search"
+              aria-label="Clear search"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -228,7 +231,7 @@ export const AgentRegistrySection: React.FC = () => {
         </div>
 
         {/* A - Z alphabet jump bar */}
-        <div className="flex items-center gap-1 overflow-x-auto py-1 scrollbar-none">
+        <div className="flex items-center gap-1.5 overflow-x-auto py-1 scrollbar-none">
           {ALPHABET.map((char) => {
             const isSelected = selectedLetter === char;
             const count = char === 'ALL' ? baseList.length : (letterMatchCounts[char] || 0);
@@ -237,14 +240,15 @@ export const AgentRegistrySection: React.FC = () => {
             return (
               <button
                 key={char}
+                type="button"
                 disabled={isDisabled}
                 onClick={() => setSelectedLetter(char)}
-                className={`px-2 py-1 rounded-md text-[11px] font-mono transition-all shrink-0 cursor-pointer ${
+                className={`min-w-[28px] min-h-[28px] px-2.5 py-1.5 rounded-md text-xs font-mono transition-all shrink-0 cursor-pointer flex items-center justify-center ${
                   isSelected
                     ? 'bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/40 shadow-sm'
                     : isDisabled
-                    ? 'text-neutral-600 cursor-not-allowed opacity-40'
-                    : 'text-neutral-400 hover:text-white hover:bg-white/[0.06]'
+                    ? 'text-neutral-500 cursor-not-allowed opacity-40'
+                    : 'text-neutral-300 hover:text-white hover:bg-white/[0.06]'
                 }`}
                 title={char === 'ALL' ? 'Show all characters' : `${count} character(s) starting with ${char}`}
               >

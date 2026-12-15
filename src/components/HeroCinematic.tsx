@@ -23,13 +23,13 @@ export const HeroCinematic: React.FC<HeroCinematicProps> = ({ onExploreWorkshop 
 
   // mobile slides
   const mobileBackgrounds = [
-    { id: 1, name: 'Anis', src: '/mobile-backgrounds/mbg-nikke-anis1.jpg' },
-    { id: 2, name: 'Modernia', src: '/mobile-backgrounds/mbg-nikke-modernia2.png' },
-    { id: 3, name: 'Behemoth', src: '/mobile-backgrounds/mbg-nikke-behemoth3.png' },
-    { id: 4, name: 'Indivilia', src: '/mobile-backgrounds/mbg-nikke-indivilia4.jpg' },
-    { id: 5, name: 'Rapi', src: '/mobile-backgrounds/mbg-nikke-rapi5.png' },
-    { id: 6, name: 'Chatterbox', src: '/mobile-backgrounds/mbg-nikke-yapperbox6.png' },
-    { id: 7, name: 'Raptures', src: '/mobile-backgrounds/mbg-nikke-raptures7.jpg' },
+    { id: 1, name: 'Anis', src: '/mobile-backgrounds/mbg-nikke-anis1.jpg', width: 565, height: 937 },
+    { id: 2, name: 'Modernia', src: '/mobile-backgrounds/mbg-nikke-modernia2.webp', width: 538, height: 937 },
+    { id: 3, name: 'Behemoth', src: '/mobile-backgrounds/mbg-nikke-behemoth3.webp', width: 546, height: 937 },
+    { id: 4, name: 'Indivilia', src: '/mobile-backgrounds/mbg-nikke-indivilia4.jpg', width: 675, height: 1080 },
+    { id: 5, name: 'Rapi', src: '/mobile-backgrounds/mbg-nikke-rapi5.webp', width: 500, height: 937 },
+    { id: 6, name: 'Chatterbox', src: '/mobile-backgrounds/mbg-nikke-yapperbox6.webp', width: 548, height: 937 },
+    { id: 7, name: 'Raptures', src: '/mobile-backgrounds/mbg-nikke-raptures7.jpg', width: 548, height: 937 },
   ];
 
   // random start
@@ -48,6 +48,21 @@ export const HeroCinematic: React.FC<HeroCinematicProps> = ({ onExploreWorkshop 
       return Math.floor(Math.random() * 7);
     }
   });
+
+  // Only load active mobile slide immediately so initial LCP is never starved by 6 hidden slides
+  const [loadedMobileSlides, setLoadedMobileSlides] = useState<number[]>(() => [activeMobileIdx]);
+
+  useEffect(() => {
+    if (!isMobile) return;
+    setLoadedMobileSlides((prev) => (prev.includes(activeMobileIdx) ? prev : [...prev, activeMobileIdx]));
+
+    const nextIdx = (activeMobileIdx + 1) % mobileBackgrounds.length;
+    const preloadTimer = setTimeout(() => {
+      setLoadedMobileSlides((prev) => (prev.includes(nextIdx) ? prev : [...prev, nextIdx]));
+    }, 2000);
+
+    return () => clearTimeout(preloadTimer);
+  }, [isMobile, activeMobileIdx, mobileBackgrounds.length]);
 
   const [isHeroInView, setIsHeroInView] = useState(true);
 
@@ -138,16 +153,22 @@ export const HeroCinematic: React.FC<HeroCinematicProps> = ({ onExploreWorkshop 
       <div className="absolute inset-0 w-full h-full overflow-hidden">
         {isMobile ? (
           <div className="relative w-full h-full">
-            {mobileBackgrounds.map((bg, idx) => (
-              <img
-                key={bg.src}
-                src={bg.src}
-                alt={bg.name}
-                className={`absolute inset-0 w-full h-full object-cover object-center scale-[1.02] transition-opacity duration-1000 ease-in-out ${
-                  idx === activeMobileIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                }`}
-              />
-            ))}
+            {mobileBackgrounds.map((bg, idx) =>
+              loadedMobileSlides.includes(idx) ? (
+                <img
+                  key={bg.src}
+                  src={bg.src}
+                  alt={bg.name}
+                  width={bg.width}
+                  height={bg.height}
+                  fetchPriority={idx === activeMobileIdx ? 'high' : 'low'}
+                  decoding={idx === activeMobileIdx ? 'sync' : 'async'}
+                  className={`absolute inset-0 w-full h-full object-cover object-center scale-[1.02] transition-opacity duration-1000 ease-in-out ${
+                    idx === activeMobileIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                  }`}
+                />
+              ) : null
+            )}
             {/* dark gradient */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] via-[#090a0f]/45 to-transparent opacity-95 pointer-events-none" />
           </div>
@@ -171,6 +192,8 @@ export const HeroCinematic: React.FC<HeroCinematicProps> = ({ onExploreWorkshop 
             <img
               src="/LobbyBackgroundMod/LobbyBackgroundOG.webp"
               alt="Nikke Cinematic Scene"
+              width={1600}
+              height={1600}
               className="w-full h-full object-cover object-center scale-[1.02] filter brightness-[0.6] contrast-[1.1]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] via-transparent to-transparent opacity-80" />
@@ -295,28 +318,35 @@ export const HeroCinematic: React.FC<HeroCinematicProps> = ({ onExploreWorkshop 
 
       {/* controls */}
       {isMobile ? (
-        <div className="absolute bottom-5 right-5 z-20 flex items-center gap-1.5 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/[0.1] shadow-lg">
+        <div className="absolute bottom-5 right-5 z-20 flex items-center gap-0.5 bg-black/50 backdrop-blur-md px-2 py-1 rounded-full border border-white/[0.1] shadow-lg">
           {mobileBackgrounds.map((bg, idx) => (
             <button
               key={bg.id}
+              type="button"
               onClick={() => setActiveMobileIdx(idx)}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                activeMobileIdx === idx
-                  ? 'w-4 bg-white'
-                  : 'w-1.5 bg-white/30 hover:bg-white/60'
-              }`}
+              className="min-w-[24px] min-h-[24px] flex items-center justify-center cursor-pointer"
               title={`${idx + 1}/${mobileBackgrounds.length}: ${bg.name}`}
-              aria-label={`Switch to ${bg.name}`}
-            />
+              aria-label={`Switch background to ${bg.name}`}
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-300 ${
+                  activeMobileIdx === idx
+                    ? 'w-4 bg-white'
+                    : 'w-1.5 bg-white/40 hover:bg-white/70'
+                }`}
+              />
+            </button>
           ))}
         </div>
       ) : (
         <div className="absolute bottom-6 right-6 z-20 flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/[0.1] text-xs font-mono text-neutral-300">
           {!videoError ? (
             <button
+              type="button"
               onClick={togglePlay}
               className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
               title={isPlaying ? 'Pause video' : 'Play video'}
+              aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               <span>{isPlaying ? 'Pause' : 'Play'}</span>

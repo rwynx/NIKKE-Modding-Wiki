@@ -322,6 +322,7 @@ export const WorkshopMasterclasses: React.FC<WorkshopMasterclassesProps> = ({
                             onClick={() => handleCopy(step.code!)}
                             className="p-1.5 rounded hover:bg-white/[0.1] text-neutral-400 hover:text-white transition-colors shrink-0 ml-3 cursor-pointer"
                             title="Copy snippet"
+                            aria-label="Copy code snippet"
                           >
                             {copiedCode === step.code ? (
                               <Check className="w-3.5 h-3.5 text-[rgb(95,227,103)]" />
@@ -353,7 +354,10 @@ export const WorkshopMasterclasses: React.FC<WorkshopMasterclassesProps> = ({
                           <img
                             src={step.image.src}
                             alt={step.image.alt}
+                            loading="lazy"
                             decoding="async"
+                            width={1280}
+                            height={720}
                             className="w-full h-full max-h-[320px] object-contain rounded-lg"
                           />
                           {step.image.caption && (

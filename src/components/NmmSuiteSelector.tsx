@@ -188,6 +188,10 @@ export const NmmSuiteSelector: React.FC = () => {
                         <img
                           src="/DoroNice.gif"
                           alt="Doro Approved"
+                          width={32}
+                          height={26}
+                          loading="lazy"
+                          decoding="async"
                           className="w-8 h-8 object-contain rounded-md shrink-0"
                           title="Doro Approved! Best Free & Full-Featured NMM"
                         />
