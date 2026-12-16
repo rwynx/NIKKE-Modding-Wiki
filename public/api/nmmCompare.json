@@ -96,11 +96,16 @@
     "disclaimer": "Due to how NIKKE on Android works, not all mods work due to database size limitations.",
     "features": [
       "Aim/Cover/Standing Mod",
+      "Burst Animation Mod",
+      "Lobby Animation Mod",
+      "Lobby Background Mod",
+      "Full-Screen Lobby and Burst Animations",
+      "Favorite Item Mod",
+      "Effect Remove Mod",
+      "Portrait Mod",
       "Icon Mod",
-      "Lobby Mod",
-      "Burst Mod"
+      "Android Support (No Root via Shizuku)"
     ],
-    "unsupportedText": "Full-screen cutscenes, favorite items, effect removal, physics fixes...",
     "downloads": [
       {
         "label": "MEGA",
